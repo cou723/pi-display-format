@@ -1,0 +1,44 @@
+{
+  "name": "pi-display-format",
+  "version": "0.1.0",
+  "description": "Format bash and codemode tool inputs for display only, without changing execution or model context.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "formatter"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cou723/pi-display-format.git"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "files": [
+    "extensions/",
+    "README.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/tool-format/index.ts"
+    ]
+  },
+  "scripts": {
+    "test": "node test/smoke-test.mjs",
+    "typecheck": "tsc --noEmit --strict --skipLibCheck --allowJs --module nodenext --moduleResolution nodenext --target es2022 extensions/tool-format/index.ts"
+  },
+  "dependencies": {
+    "prettier": "3.8.3"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.4.0",
+    "@types/node": "24.10.0",
+    "typescript": "5.9.3"
+  }
+}
