@@ -136,7 +136,9 @@ try {
   const replay = {
     pendingTools: new Map(),
     settingsManager: {
-      getShowCacheMissNotices: () => false, getShowImages: () => false, getImageWidthCells: () => 60,
+      // Pi 1.6.1 で getShowCacheMissNotices は getNotices に置き換わった。
+      getNotices: () => ({ cacheMisses: false, cacheWarming: false, compactionCosts: false, reasoningDrops: false }),
+      getShowImages: () => false, getImageWidthCells: () => 60,
     },
     sessionManager: { getCwd: () => temp },
     chatContainer: new Container(),
